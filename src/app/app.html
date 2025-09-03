@@ -1,0 +1,44 @@
+<div class="container py-4">
+  <h2 class="text-center mb-4">Angular Signals Debugging</h2>
+  <div class="row">
+    <div class="col-md-6 pe-md-1 p-2 p-md-0  col-12">
+      <!-- Card for First Name -->
+      <div class="card shadow-sm mb-3">
+        <div class="card-body">
+          <div class="mb-3">
+            <label for="firstName" class="form-label fw-bold">First Name:</label>
+            <input type="text" #firstInput id="firstName" class="form-control" placeholder="Enter first name" />
+          </div>
+          <button class="btn btn-primary w-100" (click)="updateFirstName(firstInput.value)">
+            Update First Name
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 ps-md-2 p-2 p-md-0 col-12">
+      <!-- Card for Last Name -->
+      <div class="card shadow-sm mb-3">
+        <div class="card-body">
+          <div class="mb-3">
+            <label for="lastName" class="form-label fw-bold">Last Name:</label>
+            <input type="text" #lastInput id="lastName" class="form-control" placeholder="Enter last name" />
+          </div>
+          <button class="btn btn-success w-100" (click)="updateLastName(lastInput.value)">
+            Update Last Name
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Display full name -->
+    <div class="col-12 p-2 p-md-0">
+      <div class="alert alert-info text-center fw-bold">
+        Full Name: {{ fullName() }}
+      </div>
+    </div>
+  </div>
+
+  <router-outlet></router-outlet>
+</div>
+
+<router-outlet />
